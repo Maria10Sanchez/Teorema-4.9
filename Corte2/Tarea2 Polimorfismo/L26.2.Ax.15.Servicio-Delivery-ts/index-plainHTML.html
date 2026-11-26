@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio de Delivery - HTML Plano</title>
+</head>
+<body>
+    <section id="body">
+        <h2>Servicio de Delivery (HTML Plain)</h2>
+        <button id="body_btNuevoEnvio">Nuevo envío</button>
+
+        <hr>
+        <div id="body_listaEnvio"></div>
+        <br>
+        <div>
+            Total recaudado en envíos Moto: <span id="body_lblTotalMoto">0.00</span>
+        </div>
+        <div>
+            Total recaudado en envíos Bici: <span id="body_lblTotalBici">0.00</span>
+        </div>
+        <div>
+            Promedio general de costo de envío: <span id="body_lblPromedioEnvio">0.00</span>
+        </div>
+        <div>
+            Promedio general de tiempo estimado: <span id="body_lblPromedioTiempo">0.0 min</span>
+        </div>
+    </section>
+
+    <section id="envio" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+        <h5 id="envio_lblTitulo">Procesar Envío</h5>
+        <div>
+            <label>Guía:
+                <input type="text" id="envio_inGuia" placeholder="Ej: G100">
+            </label>
+        </div>
+        <div>
+            <label>Monto Pedido:
+                <input type="text" id="envio_inMontoPedido" placeholder="Ej: 50">
+            </label>
+        </div>
+        <div>
+            <label>Tipo de Envío:
+                <select id="envio_selTipo">
+                    <option value="moto">Moto</option>
+                    <option value="bici">Bici</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="envio_rowMoto">
+            <label>Kilometros:
+                <input type="text" id="envio_inKilometro" placeholder="Ej: 5">
+            </label>
+        </div>
+
+        <div id="envio_rowBici" hidden>
+            <div>
+                <label>Bolso Térmico:
+                    <input type="checkbox" id="envio_chkBolsaTerm">
+                </label>
+            </div>
+            <div>
+                <label>Hora Pico:
+                    <input type="checkbox" id="envio_chkHoraPico">
+                </label>
+            </div>
+        </div>
+
+        <br>
+        <button id="envio_btAceptar">Aceptar</button>
+        <button id="envio_btCancelar">Cancelar</button>
+    </section>
+
+    <script type="module">
+        import cDelivery from "./dist/controllers/cDelivery.js";
+        import cEnvio from "./dist/controllers/cEnvio.js";
+
+        import vDeliveryPlain from "./dist/views/vDeliveryPlain.js";
+        import vEnvioPlain from "./dist/views/vEnvioPlain.js";
+
+        const vistaDelivery = new vDeliveryPlain();
+        const vistaEnvio = new vEnvioPlain();
+
+        const controladorEnvio = new cEnvio(vistaEnvio);
+        new cDelivery(vistaDelivery, controladorEnvio);
+    </script>
+</body>
+</html>
