@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Tutorias - HTML Plano</title>
+</head>
+<body>
+    <section id="body">
+        <h2>Plataforma Tutorias (HTML Plain)</h2>
+        <button id="body_btNuevoSesion">Nueva sesión</button>
+
+        <hr>
+        <div id="body_listaSesion"></div>
+        <br>
+        <div>
+            Total retenido en comisiones por la app: $<span id="body_lblTotalComision">0.00</span>
+        </div>
+        <div>
+            Sesión con mayor gananacia para el tutor: <span id="body_lblGananciaMayor">?</span>
+        </div>
+    </section>
+
+    <section id="sesion" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+        <h5 id="sesion_lblTitulo">Procesar Sesion</h5>
+        <div>
+            <label>Código:
+                <input type="text" id="sesion_inCodigo" placeholder="Ej: T01">
+            </label>
+        </div>
+        <div>
+            <label>Materia:
+                <input type="text" id="sesion_inMateria" placeholder="Ej: Programación I">
+            </label>
+        </div>
+        <div>
+            <label>Horas:
+                <input type="text" id="sesion_inHoras" placeholder="Ej: 2">
+            </label>
+        </div>
+        <div>
+            <label>Tipo de Sesión:
+                <select id="sesion_selTipo">
+                    <option value="individual">Individual</option>
+                    <option value="grupal">Grupal</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="sesion_rowIndividual">
+            <label>Urgencia:
+                <input type="checkbox" id="sesion_inUrgente">
+            </label>
+        </div>
+
+        <div id="sesion_rowGrupal">
+            <div>
+                <label>Asistentes:
+                    <input type="text" id="sesion_inAsistencia" placeholder="Ej: 4">
+                </label>
+            </div>
+            <div>
+                <label>Guía PDF:
+                    <input type="checkbox" id="sesion_inGuiaPdf">
+                </label>
+            </div>
+        </div>
+
+        <br>
+        <button id="sesion_btAceptar">Aceptar</button>
+        <button id="sesion_btCancelar">Cancelar</button>
+    </section>
+
+    <script type="module">
+        import cPlataforma from "./dist/controllers/cPlataforma.js";
+        import cSesion from "./dist/controllers/cSesion.js";
+
+        import vPlataformaPlain from "./dist/views/vPlataformaPlain.js";
+        import vSesionPlain from "./dist/views/vSesionPlain.js";
+
+        const vistaPlataforma = new vPlataformaPlain();
+        const vistaSesion = new vSesionPlain();
+
+        const controladorSesion = new cSesion(vistaSesion);
+        new cPlataforma(vistaPlataforma, controladorSesion);
+    </script>
+</body>
+</html>
