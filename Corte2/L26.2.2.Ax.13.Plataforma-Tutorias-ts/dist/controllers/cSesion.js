@@ -23,7 +23,7 @@ export default class cSesion {
             sesion = new mIndividual({ ...datos, esUrgente: this.vista.esUrgente });
         }
         else {
-            sesion = new mGrupal({ ...datos, asistencia: this.vista.asistencia,
+            sesion = new mGrupal({ ...datos, asisten: this.vista.asisten,
                 guiaPdf: this.vista.guiaPdf });
         }
         this.callback(sesion);

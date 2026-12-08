@@ -3,7 +3,7 @@ export default class vSesionPlain {
     inMateria;
     inHoras;
     chkUrgente;
-    inAsistencia;
+    inAsisten;
     chkGuiaPdf;
     rowIndividual;
     rowGrupal;
@@ -17,7 +17,7 @@ export default class vSesionPlain {
         this.inMateria = document.getElementById("sesion_inMateria");
         this.inHoras = document.getElementById("sesion_inHoras");
         this.chkUrgente = document.getElementById("sesion_inUrgente");
-        this.inAsistencia = document.getElementById("sesion_inAsistencia");
+        this.inAsisten = document.getElementById("sesion_inAsisten");
         this.chkGuiaPdf = document.getElementById("sesion_inGuiaPdf");
         this.rowIndividual = document.getElementById("sesion_rowIndividual");
         this.rowGrupal = document.getElementById("sesion_rowGrupal");
@@ -51,8 +51,8 @@ export default class vSesionPlain {
     get esUrgente() {
         return this.chkUrgente ? this.chkUrgente.checked : false;
     }
-    get asistencia() {
-        return this.inAsistencia ? +this.inAsistencia.value : 0;
+    get asisten() {
+        return this.inAsisten ? +this.inAsisten.value : 0;
     }
     get guiaPdf() {
         return this.chkGuiaPdf ? this.chkGuiaPdf.checked : false;
@@ -71,7 +71,7 @@ export default class vSesionPlain {
         this.inHoras.value = "";
         this.selTipo.value = "individual";
         this.chkUrgente.checked = false;
-        this.inAsistencia.value = "";
+        this.inAsisten.value = "";
         this.chkGuiaPdf.checked = false;
         this.actualizar();
         this.vista.hidden = false;

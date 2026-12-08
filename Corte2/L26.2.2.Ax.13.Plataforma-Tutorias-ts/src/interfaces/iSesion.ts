@@ -4,7 +4,7 @@ export interface iSesion {
     get materia():string;
     get horas():number;
     get esUrgente():boolean;
-    get asistencia():number;
+    get asisten():number;
     get guiaPdf():boolean;
 
     get tipoSesion():boolean; //true = invividual, false = grupal

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Torneos - HTML Plano</title>
+</head>
+<body>
+    <section id="body">
+        <h2>Plataforma de Torneos (HTML Plain)</h2>
+        <button id="body_btNuevaInscripcion">Nueva inscripción</button>
+
+        <hr>
+        <div id="body_listaInscripcion"></div>
+        <br>
+        <div>
+            Pozo total recaudado: $<span id="body_lblPozoTotal">0.00</span>
+        </div>
+        <div>
+            Promedio de XP por inscripción: <span id="body_lblPromedioXP">0.00 XP</span>
+        </div>
+        <div>
+            Usuario con mayor pago: <span id="body_lblUsuarioMayor">?</span>
+        </div>
+    </section>
+
+    <section id="inscripcion" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 320px;">
+        <h5 id="inscripcion_lblTitulo">Procesar Inscripción</h5>
+        <div>
+            <label>Usuario:
+                <input type="text" id="inscripcion_inUsuario" placeholder="Ej: Kaiser_99">
+            </label>
+        </div>
+        <div>
+            <label>Tipo de Liga:
+                <select id="inscripcion_selTipo">
+                    <option value="estandar">Estándar</option>
+                    <option value="relampago">Relámpago</option>
+                    <option value="torneo">Mega Torneo</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="inscripcion_rowRelampago" hidden>
+            <label>Capitán Doble:
+                <input type="checkbox" id="inscripcion_inCapitanDoble">
+            </label>
+        </div>
+
+        <div id="inscripcion_rowTorneo" hidden>
+            <label>Multi-Entry:
+                <input type="checkbox" id="inscripcion_inMultiEntry">
+            </label>
+        </div>
+
+        <br>
+        <button id="inscripcion_btAceptar">Aceptar</button>
+        <button id="inscripcion_btCancelar">Cancelar</button>
+    </section>
+
+    <script type="module">
+        import cPlataforma from "./dist/controllers/cPlataforma.js";
+        import cInscripcion from "./dist/controllers/cInscripcion.js";
+
+        import vPlataformaPlain from "./dist/views/vPlataformaPlain.js";
+        import vInscripcionPlain from "./dist/views/vInscripcionPlain.js";
+
+        new cPlataforma(
+            new vPlataformaPlain(),
+            new cInscripcion(new vInscripcionPlain()));
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+El módulo de ligas de una app de Fantasy Sports procesa las alineaciones inscritas por los usuarios
+para la jornada. De cada inscripción se conoce el usuario y una cuota base de entrada de $5.00. 
+Se admiten ligas públicas estándar (que abonan solo la cuota base) y dos formatos competitivos
+especializados:
+
+Liga Relámpago (Head-to-Head): suma $3.00 a la cuota base por emparejamiento directo; si el usuario
+activa el comodín de “Capitán Doble”, suma $2.50 adicionales.
+
+Mega Torneo de Fin de Semana: duplica la cuota base de entrada; si el usuario inscribe más de 1 
+alineación (multi-entry), recibe un 15% de descuento sobre el total de su inscripción.
+
+Cada inscripción otorga XP de temporada al perfil del jugador: 50 XP en liga estándar, 120 XP en 
+Liga Relámpago (más 30 XP si usa Capitán Doble) y 200 XP en Mega Torneo. Se debe reportar el costo 
+y XP ganados por cada usuario, el pozo total recaudado, el promedio de XP ganado por inscripción y 
+el usuario que realizó el mayor pago.
+-------------------------------------------------------------------------------------------------
+Datos de entrada:
+Usuario: Kaiser_99 , Tipo: Relámpago , Capitán Doble: Sí
+Usuario: LunaPlay , Tipo: Mega Torneo , Multi-entry: Sí
+Usuario: DanteX , Tipo: Estándar
+Usuario: Ragnarok , Tipo: Mega Torneo , Multi-entry: No
+-------------------------------------------------------------------------------------------------
+Salida esperada por pantalla:
+Kaiser_99 -> Entrada: $10.50 | XP: 150
+LunaPlay -> Entrada: $8.50 | XP: 200
+DanteX -> Entrada: $5.00 | XP: 50
+Ragnarok -> Entrada: $10.00 | XP: 200
+Pozo total recaudado: $34.00
+Promedio de XP por inscripción: 150.00 XP
+Usuario con mayor pago: Kaiser_99

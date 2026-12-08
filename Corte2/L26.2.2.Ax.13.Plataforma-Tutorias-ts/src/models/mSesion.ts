@@ -1,4 +1,4 @@
-//Metodo Sesion (Clase base)
+//Modelo Sesion (Clase Base)
 export abstract class mSesion {
     protected _codigo: string = "";
     protected _materia: string = "";

@@ -1,4 +1,4 @@
-//Metodo Sesion (Clase base)
+//Modelo Sesion (Clase Base)
 export class mSesion {
     _codigo = "";
     _materia = "";
@@ -29,9 +29,9 @@ export class mSesion {
     get horas() {
         return this._horas;
     }
-    //Monto Base
-    get tarifaBase() {
-        return 6;
+    //Tarifa Base
+    tarifaBase() {
+        return 6 * this.horas;
     }
     //Comision de la Plataforma (15%)
     comisionApp() {

@@ -1,0 +1,30 @@
+El módulo de liquidación de una app donde estudiantes avanzados dan tutorías a compañeros de 
+primeros semestres procesa las sesiones completadas. 
+De cada sesión se registra el código, la materia y la duración en horas, con una tarifa base 
+de $6.00 por hora. Existen dos modalidades exclusivas:
+
+Tutoría Individual 1 a 1: aplica la tarifa base por hora; si la sesión se agenda con menos de 
+12 horas de anticipación (urgencia pre-parcial), se suma un recargo del 25% sobre el total.
+
+Taller Grupal de Repaso: cobra $4.00 por hora por cada estudiante asistente (mínimo 2 estudiantes);
+si el tutor comparte guía de ejercicios resueltos en PDF, suma $1.50 fijo por cada estudiante 
+asistente.
+
+La plataforma retiene el 15% de comisión sobre el monto de cada tutoría, entregando el 85% 
+restante al tutor. Se requiere mostrar el monto pagado por los estudiantes y la ganancia neta del 
+tutor en cada sesión, el total recaudado en comisiones por la plataforma y el código de la sesión 
+que generó mayor ganancia al tutor.
+-------------------------------------------------------------------------------------------------
+Datos de entrada:
+Código: T01 , Materia: Cálculo II , Horas: 2 , Tipo: Individual , Urgencia: Sí
+Código: T02 , Materia: Programación I , Horas: 2 , Tipo: Grupal , Asistentes: 4 , Guía PDF: Sí
+Código: T03 , Materia: Física I , Horas: 1.5 , Tipo: Individual , Urgencia: No
+Código: T04 , Materia: Álgebra Lineal , Horas: 3 , Tipo: Grupal , Asistentes: 3 , Guía PDF: No
+-------------------------------------------------------------------------------------------------
+Salida esperada por pantalla:
+T01 (Cálculo II) -> Total: $15.00 | Tutor gana: $12.75
+T02 (Programación I) -> Total: $38.00 | Tutor gana: $32.30
+T03 (Física I) -> Total: $9.00 | Tutor gana: $7.65
+T04 (Álgebra Lineal) -> Total: $36.00 | Tutor gana: $30.60
+Total retenido en comisiones por la app: $14.70
+Sesión con mayor ganancia para el tutor: T02

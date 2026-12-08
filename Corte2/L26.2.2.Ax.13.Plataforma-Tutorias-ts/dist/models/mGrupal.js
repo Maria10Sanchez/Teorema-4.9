@@ -1,19 +1,19 @@
-//Metodo Tutoria Grupal (Clase heredada)
+//Modelo Tutoria Grupal (Clase heredada)
 import { mSesion } from "./mSesion.js";
 export default class mGrupal extends mSesion {
-    _asistencia = 0;
+    _asisten = 0;
     _guiaPdf = false;
-    constructor({ codigo, materia, horas, asistencia, guiaPdf }) {
+    constructor({ codigo, materia, horas, asisten, guiaPdf }) {
         super({ codigo, materia, horas });
-        this.asistencia = asistencia;
+        this.asisten = asisten;
         this.guiaPdf = guiaPdf;
     }
-    //Asistencia
-    set asistencia(asistencia) {
-        this._asistencia = asistencia;
+    //asisten
+    set asisten(asisten) {
+        this._asisten = asisten;
     }
-    get asistencia() {
-        return this._asistencia;
+    get asisten() {
+        return this._asisten;
     }
     //Requiere Guia en Pdf
     set guiaPdf(guiaPdf) {
@@ -22,21 +22,21 @@ export default class mGrupal extends mSesion {
     get guiaPdf() {
         return this._guiaPdf;
     }
-    //Tarifa por Asistencia
-    get tarifaAsistencia() {
+    //Tarifa por asisten
+    get tarifaasisten() {
         return 4;
     }
-    //Tarifa por Asistencia
+    //Tarifa por asisten
     get tarifaGuiaPdf() {
         return 1.5;
     }
     //Metodos
     tarifaGrupal() {
-        return this.tarifaAsistencia * this.horas * this.asistencia;
+        return this.tarifaasisten * this.horas * this.asisten;
     }
     costoGuiaPdf() {
         if (this.guiaPdf === true) {
-            return this.tarifaGuiaPdf * this.asistencia;
+            return this.tarifaGuiaPdf * this.asisten;
         }
         else {
             return 0;

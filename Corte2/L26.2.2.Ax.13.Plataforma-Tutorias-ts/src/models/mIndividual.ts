@@ -1,4 +1,4 @@
-//Metodo Tutoria Invididual (Clase heredada)
+//Modelo Tutoria Invididual (Clase heredada)
 import {mSesion} from "./mSesion.js";
 
 export default class mIndividual extends mSesion {

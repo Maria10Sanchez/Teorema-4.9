@@ -1,6 +1,4 @@
-//Metodo Plataforma (Clase Mayor) 
-import mIndividual from "./mIndividual.js";
-import mGrupal from "./mGrupal.js";
+//Modelo Plataforma (Clase Mayor) 
 import {mSesion} from "./mSesion.js";
 
 export default class mPlataforma {

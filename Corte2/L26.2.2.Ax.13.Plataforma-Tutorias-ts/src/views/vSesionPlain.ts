@@ -5,7 +5,7 @@ export default class vSesionPlain implements iSesion {
     private inMateria: HTMLInputElement;
     private inHoras: HTMLInputElement;
     private chkUrgente: HTMLInputElement;
-    private inAsistencia: HTMLInputElement;
+    private inAsisten: HTMLInputElement;
     private chkGuiaPdf: HTMLInputElement;
     private rowIndividual: HTMLElement;
     private rowGrupal: HTMLElement;
@@ -20,7 +20,7 @@ export default class vSesionPlain implements iSesion {
         this.inMateria = document.getElementById("sesion_inMateria") as HTMLInputElement;
         this.inHoras = document.getElementById("sesion_inHoras") as HTMLInputElement;
         this.chkUrgente = document.getElementById("sesion_inUrgente") as HTMLInputElement;
-        this.inAsistencia = document.getElementById("sesion_inAsistencia") as HTMLInputElement;
+        this.inAsisten = document.getElementById("sesion_inAsisten") as HTMLInputElement;
         this.chkGuiaPdf = document.getElementById("sesion_inGuiaPdf") as HTMLInputElement;
         this.rowIndividual = document.getElementById("sesion_rowIndividual") as HTMLElement;
         this.rowGrupal = document.getElementById("sesion_rowGrupal") as HTMLElement;
@@ -61,8 +61,8 @@ export default class vSesionPlain implements iSesion {
         return this.chkUrgente ? this.chkUrgente.checked: false;
     }
 
-    get asistencia():number {
-        return this.inAsistencia ? + this.inAsistencia.value: 0;
+    get asisten():number {
+        return this.inAsisten ? + this.inAsisten.value: 0;
     }
 
     get guiaPdf():boolean {
@@ -85,7 +85,7 @@ export default class vSesionPlain implements iSesion {
         this.inHoras.value = "";
         this.selTipo.value = "individual";
         this.chkUrgente.checked = false;
-        this.inAsistencia.value = "";
+        this.inAsisten.value = "";
         this.chkGuiaPdf.checked = false;
         this.actualizar();
         this.vista.hidden = false;

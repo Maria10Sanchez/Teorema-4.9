@@ -1,4 +1,4 @@
-//Metodo Tutoria Invididual (Clase heredada)
+//Modelo Tutoria Invididual (Clase heredada)
 import { mSesion } from "./mSesion.js";
 export default class mIndividual extends mSesion {
     _esUrgente = false;
@@ -16,14 +16,14 @@ export default class mIndividual extends mSesion {
     //Metodos
     tarifaUrgencia() {
         if (this.esUrgente === true) {
-            return (this.tarifaBase * this.horas) * 0.25;
+            return this.tarifaBase() * 0.25;
         }
         else {
             return 0;
         }
     }
     montoTotal() {
-        return (this.tarifaBase * this.horas) + this.tarifaUrgencia();
+        return this.tarifaBase() + this.tarifaUrgencia();
     }
 }
 //# sourceMappingURL=mIndividual.js.map
