@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monetización de Creadores - Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="app-bootstrap" class="container mt-5">
+    <h2 class="mb-4">🎬 Monetización de Creadores en Plataforma de Video</h2>
+    <button type="button" class="btn btn-primary mb-3" id="body_btNuevoContenido">Nuevo Contenido</button>
+    <hr>
+
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Código</th>
+          <th>Título</th>
+          <th>Tipo</th>
+          <th class="text-end">Ingreso</th>
+          <th class="text-end">Alcance</th>
+        </tr>
+      </thead>
+      <tbody id="body_tbContenidos">
+      </tbody>
+    </table>
+
+    <!-- Tarjeta de resumen con los indicadores consolidados de liquidación del canal.
+         Muestra pago total al creador, promedio por publicación y video con mayor alcance. -->
+    <div class="card mt-3">
+      <div class="card-header fw-bold">Resumen de Liquidación Mensual</div>
+      <div class="card-body">
+        <p class="mb-1">Pago total al creador:
+          <span id="body_lblPagoTotal" class="fw-bold text-success">$0.00</span>
+        </p>
+        <p class="mb-1">Promedio de ingreso por publicación:
+          <span id="body_lblPromedioIngreso" class="fw-bold text-info">$0.00</span>
+        </p>
+        <p class="mb-0">Video con mayor alcance ponderado:
+          <span id="body_lblMayorAlcance" class="fw-bold text-warning">—</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana modal de Bootstrap con el formulario para registrar Videos Largos o Shorts.
+       Es gestionada por vContenidoBootstrap para capturar los datos de cada publicación. -->
+  <div class="modal fade" id="contenido" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📹 Registrar Contenido Monetizado</h5>
+        </div>
+        <div class="modal-body">
+
+          <div class="mb-2">
+            <label class="form-label">Código:</label>
+            <input type="text" class="form-control" id="cont_inCodigo" placeholder="Ej: V10 o S21">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Título:</label>
+            <input type="text" class="form-control" id="cont_inTitulo" placeholder="Ej: Curso POO desde cero">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Reproducciones Válidas:</label>
+            <input type="number" class="form-control" id="cont_inReproducciones" placeholder="Ej: 15000" min="0">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Formato de Monetización:</label>
+            <select class="form-select" id="cont_selTipo">
+              <option value="videoLargo">Video Largo ($0.004/vista)</option>
+              <option value="short">Short / Clip Vertical ($0.001/vista)</option>
+            </select>
+          </div>
+
+          <!-- Campo exclusivo para Video Largo: duración en minutos para evaluar bono del 25%.
+               Se oculta automáticamente cuando se selecciona el formato Short / Clip Vertical. -->
+          <div class="mb-2" id="cont_rowDuracion">
+            <label class="form-label">Duración (minutos):</label>
+            <input type="number" class="form-control" id="cont_inDuracion" placeholder="Ej: 18" min="0">
+          </div>
+
+          <!-- Campo exclusivo para Short: casilla para indicar audio de tendencias oficiales.
+               Se muestra únicamente cuando el usuario selecciona el formato Short / Clip Vertical. -->
+          <div class="mb-2" id="cont_rowTendencia" hidden>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="cont_chkTendencia">
+              <label class="form-check-label" for="cont_chkTendencia">
+                Audio en biblioteca de tendencias oficiales (+$5.00 y +20 pts)
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cont_btCancelar">Cancelar</button>
+          <button type="button" class="btn btn-success" id="cont_btAceptar">Registrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module">
+    import cPlataforma from "./dist/controllers/cPlataforma.js";
+    import cContenido from "./dist/controllers/cContenido.js";
+
+    import vPlataformaBootstrap from "./dist/views/vPlataformaBootstrap.js";
+    import vContenidoBootstrap from "./dist/views/vContenidoBootstrap.js";
+
+    // Instancia las vistas Bootstrap para el panel principal y el formulario modal.
+    // Ambas cumplen las interfaces iPlataforma e iContenido para desacoplar la lógica.
+    const vistaPlataforma = new vPlataformaBootstrap();
+    const vistaContenido = new vContenidoBootstrap();
+
+    // Crea los controladores e inyecta sus respectivas vistas para iniciar la aplicación.
+    // cPlataforma coordina el modelo mPlataforma junto al controlador menor cContenido.
+    const controladorContenido = new cContenido(vistaContenido);
+    new cPlataforma(vistaPlataforma, controladorContenido);
+  </script>
+</body>
+
+</html>

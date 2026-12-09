@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monetización de Creadores - HTML Plano</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #contenido { margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 360px; }
+    #body_listaContenidos { margin: 10px 0; }
+    #resumen { margin-top: 15px; border: 1px solid #aaa; padding: 10px; background: #f9f9f9; }
+    label { display: block; margin: 6px 0 2px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 4px; box-sizing: border-box; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+    button { margin: 4px 2px; padding: 6px 14px; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sección principal en HTML plano donde se listan los resultados y el resumen mensual.
+       Reproduce el formato exacto de salida indicado en el enunciado del ejercicio. -->
+  <section id="body">
+    <h2>🎬 Monetización de Creadores en Plataforma de Video (HTML Plano)</h2>
+    <button id="body_btNuevoContenido">Nuevo Contenido</button>
+    <hr>
+
+    <div id="body_listaContenidos">
+    </div>
+
+    <div id="resumen">
+      <strong>Resumen de Liquidación Mensual</strong><br>
+      Pago total al creador: <span id="body_lblPagoTotal">$0.00</span><br>
+      Promedio de ingreso por publicación: <span id="body_lblPromedioIngreso">$0.00</span><br>
+      Video con mayor alcance ponderado: <span id="body_lblMayorAlcance">—</span>
+    </div>
+  </section>
+
+  <!-- Formulario de ingreso de contenido monetizado inicialmente oculto en pantalla.
+       Es controlado dinámicamente por vContenidoPlain al registrar cada video o Short. -->
+  <section id="contenido" hidden>
+    <h5>📹 Registrar Contenido Monetizado</h5>
+
+    <label>Código:
+      <input type="text" id="cont_inCodigo" placeholder="Ej: V10 o S21">
+    </label>
+
+    <label>Título:
+      <input type="text" id="cont_inTitulo" placeholder="Ej: Curso POO desde cero">
+    </label>
+
+    <label>Reproducciones Válidas:
+      <input type="number" id="cont_inReproducciones" placeholder="Ej: 15000" min="0">
+    </label>
+
+    <label>Formato de Monetización:
+      <select id="cont_selTipo">
+        <option value="videoLargo">Video Largo ($0.004/vista)</option>
+        <option value="short">Short / Clip Vertical ($0.001/vista)</option>
+      </select>
+    </label>
+
+    <!-- Bloque exclusivo para Video Largo: captura la duración en minutos del video.
+         Permanece visible únicamente cuando el selector tiene elegido Video Largo. -->
+    <div id="cont_rowDuracion">
+      <label>Duración (minutos):
+        <input type="number" id="cont_inDuracion" placeholder="Ej: 18" min="0">
+      </label>
+    </div>
+
+    <!-- Bloque exclusivo para Short: casilla para marcar audio en tendencias oficiales.
+         Permanece oculto por defecto y se muestra al seleccionar Short / Clip Vertical. -->
+    <div class="check-row" id="cont_rowTendencia" hidden>
+      <input type="checkbox" id="cont_chkTendencia">
+      <label for="cont_chkTendencia" style="display:inline; margin:0;">Audio en tendencias oficiales (+$5.00 y +20 pts)</label>
+    </div>
+
+    <br>
+    <button id="cont_btCancelar">Cancelar</button>
+    <button id="cont_btAceptar">Registrar</button>
+  </section>
+
+  <script type="module">
+    import cPlataforma from "./dist/controllers/cPlataforma.js";
+    import cContenido from "./dist/controllers/cContenido.js";
+
+    import vPlataformaPlain from "./dist/views/vPlataformaPlain.js";
+    import vContenidoPlain from "./dist/views/vContenidoPlain.js";
+
+    // Instancia las vistas en HTML plano para el panel principal y el formulario.
+    // Implementan iPlataforma e iContenido para mantener el desacoplamiento MVC.
+    const vistaPlataforma = new vPlataformaPlain();
+    const vistaContenido = new vContenidoPlain();
+
+    // Crea los controladores e inyecta las vistas para habilitar el flujo completo.
+    // cPlataforma enlaza el modelo mPlataforma con el controlador menor cContenido.
+    const controladorContenido = new cContenido(vistaContenido);
+    new cPlataforma(vistaPlataforma, controladorContenido);
+  </script>
+</body>
+
+</html>
